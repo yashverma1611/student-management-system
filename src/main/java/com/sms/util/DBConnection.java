@@ -1,4 +1,4 @@
-package com.sms.util;
+﻿package com.sms.util;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -47,7 +47,7 @@ public class DBConnection {
             if (isSqlite) {
                 st.execute("CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY AUTOINCREMENT, username TEXT UNIQUE NOT NULL, password TEXT NOT NULL, role TEXT DEFAULT 'ADMIN');");
                 st.execute("CREATE TABLE IF NOT EXISTS students (id INTEGER PRIMARY KEY AUTOINCREMENT, roll_no TEXT UNIQUE NOT NULL, name TEXT NOT NULL, course TEXT NOT NULL, semester INTEGER NOT NULL, email TEXT, contact TEXT, address TEXT, fee_status TEXT DEFAULT 'PAID');");
-                st.execute("INSERT OR IGNORE INTO users (username, password, role) VALUES ('admin', 'admin123', 'ADMIN');");
+                st.execute("INSERT OR IGNORE INTO users (username, password, role) VALUES ('admin', 'demo-admin-pass', 'ADMIN');");
                 
                 // Seed initial students if table empty
                 var rs = st.executeQuery("SELECT COUNT(*) FROM students;");

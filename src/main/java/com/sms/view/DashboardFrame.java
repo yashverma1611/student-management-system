@@ -1,4 +1,4 @@
-package com.sms.view;
+﻿package com.sms.view;
 
 import com.sms.dao.StudentDAO;
 import com.sms.model.Student;
@@ -24,7 +24,7 @@ public class DashboardFrame extends JFrame {
     private final JTextField txtSearch = new JTextField(18);
 
     public DashboardFrame(String adminUser) {
-        setTitle("Student Management System v2.5 - [Apex Institute of Technology]");
+        setTitle("Student Management System v2.5 - [EduCore Campus Portal]");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(980, 580);
         setLocationRelativeTo(null);
@@ -112,7 +112,7 @@ public class DashboardFrame extends JFrame {
         contentPane.add(scrollPane, BorderLayout.CENTER);
 
         // 3. Status Bar
-        JLabel lblStatus = new JLabel("Database Engine: Operational • Apex Institute of Technology Academic Network");
+        JLabel lblStatus = new JLabel("Database Engine: Operational • EduCore Campus Portal Academic Network");
         lblStatus.setFont(new Font("Segoe UI", Font.PLAIN, 11));
         lblStatus.setForeground(Color.GRAY);
         contentPane.add(lblStatus, BorderLayout.SOUTH);

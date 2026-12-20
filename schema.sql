@@ -1,6 +1,6 @@
--- =======================================================
+﻿-- =======================================================
 -- Student Management System (SMS v2.5 Enterprise) Database Schema
--- Apex Institute of Technology • Session 2026-2027
+-- EduCore Campus Portal • Session 2026-2027
 -- Full Tri-Portal RBAC (Admin, Employee, Student) + Audit Logging + UPI Fees
 -- =======================================================
 
@@ -89,7 +89,7 @@ ON DUPLICATE KEY UPDATE name=name;
 
 -- Super Admin Account (Stealth gateway via Staff Portal + 2FA Email OTP)
 INSERT INTO admin_credentials (username, password, email, two_factor_enabled) VALUES
-('admin', 'admin123', 'admin@apextech.edu', TRUE)
+('admin', 'REPLACE_BEFORE_DEPLOY', 'admin@educore.demo', TRUE)
 ON DUPLICATE KEY UPDATE email=email;
 
 -- Authorized Staff / Employees (Managed by Admin)
@@ -100,11 +100,11 @@ ON DUPLICATE KEY UPDATE name=name;
 
 -- Enrolled Students with Credentials & Fees (Divided by Department)
 INSERT INTO students (roll_no, password, name, department, course, semester, email, contact, address, fee_status, fee_paid, fee_due) VALUES
-('BCA2026-001', 'pass123', 'Aarav Sharma', 'Computer Applications', 'BCA', 3, 'aarav.sharma@apextech.edu', '9876543210', 'Flat 102, Gomti Nagar, Lucknow', 'PAID', 50000.00, 0.00),
-('BCA2026-002', 'pass123', 'Rohan Verma', 'Computer Applications', 'BCA', 3, 'rohan.verma@apextech.edu', '9123456789', 'Aliganj Sector C, Lucknow', 'DUE', 25000.00, 25000.00),
-('BBA2026-015', 'pass123', 'Kunal Patel', 'Management Studies', 'BBA', 2, 'kunal.patel@apextech.edu', '9988776655', 'Indira Nagar, Lucknow', 'DUE', 10000.00, 40000.00),
-('BCA2026-042', 'pass123', 'Ananya Singh', 'Computer Applications', 'BCA', 3, 'ananya.singh@apextech.edu', '9453193268', 'Tedhi Puliya, Ring Road, Lucknow', 'PAID', 50000.00, 0.00),
-('BCOM2026-008', 'pass123', 'Pooja Gupta', 'Commerce & Accounts', 'B.Com', 1, 'pooja.gupta@apextech.edu', '9839943482', 'Faizabad Road, Lucknow', 'PAID', 30000.00, 0.00)
+('BCA2026-001', 'pass123', 'Aarav Sharma', 'Computer Applications', 'BCA', 3, 'aarav.sharma@educore.demo', '9876543210', 'Flat 102, Gomti Nagar, Lucknow', 'PAID', 50000.00, 0.00),
+('BCA2026-002', 'pass123', 'Rohan Verma', 'Computer Applications', 'BCA', 3, 'rohan.verma@educore.demo', '9123456789', 'Aliganj Sector C, Lucknow', 'DUE', 25000.00, 25000.00),
+('BBA2026-015', 'pass123', 'Kunal Patel', 'Management Studies', 'BBA', 2, 'kunal.patel@educore.demo', '9988776655', 'Indira Nagar, Lucknow', 'DUE', 10000.00, 40000.00),
+('BCA2026-042', 'pass123', 'Ananya Singh', 'Computer Applications', 'BCA', 3, 'ananya.singh@educore.demo', '9453193268', 'Tedhi Puliya, Ring Road, Lucknow', 'PAID', 50000.00, 0.00),
+('BCOM2026-008', 'pass123', 'Pooja Gupta', 'Commerce & Accounts', 'B.Com', 1, 'pooja.gupta@educore.demo', '9839943482', 'Faizabad Road, Lucknow', 'PAID', 30000.00, 0.00)
 ON DUPLICATE KEY UPDATE roll_no=roll_no;
 
 -- Initial Audit Log Entries (Showing which employee performed which action)

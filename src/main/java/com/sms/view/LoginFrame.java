@@ -1,4 +1,4 @@
-package com.sms.view;
+﻿package com.sms.view;
 
 import com.sms.util.DBConnection;
 import javax.swing.*;
@@ -85,7 +85,7 @@ public class LoginFrame extends JFrame {
                     dispose();
                     SwingUtilities.invokeLater(() -> new DashboardFrame(username).setVisible(true));
                 } else {
-                    JOptionPane.showMessageDialog(this, "Invalid credentials. Default: admin / admin123", "Authentication Failed", JOptionPane.ERROR_MESSAGE);
+                    JOptionPane.showMessageDialog(this, "Invalid credentials. Check your configured local admin account", "Authentication Failed", JOptionPane.ERROR_MESSAGE);
                 }
             }
         } catch (Exception ex) {
